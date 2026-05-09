@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tomee>
+    <!-- ActiveMQ Broker Configuration -->
+    <Resource id="MyJmsResourceAdapter" type="ActiveMQResourceAdapter">
+        BrokerXmlConfig = broker:(tcp://0.0.0.0:61616)?useJmx=false
+        ServerUrl = tcp://0.0.0.0:61616
+    </Resource>
+
+    <!-- JMS Connection Factory -->
+    <Resource id="JmsConnectionFactory" type="jakarta.jms.ConnectionFactory">
+        ResourceAdapter = MyJmsResourceAdapter
+        ClientId = ZoomableAppClient
+    </Resource>
+
+    <!-- Topic for image processing requests -->
+    <Resource id="ImageProcessingTopic" type="jakarta.jms.Topic">
+        destination = image.processing
+    </Resource>
+
+    <!-- Message-Driven Bean Container -->
+    <Container id="MdbContainer" type="MESSAGE">
+        ResourceAdapter = MyJmsResourceAdapter
+    </Container>
+</tomee>
