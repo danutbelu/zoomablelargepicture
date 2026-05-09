@@ -1,0 +1,45 @@
+#!/bin/bash
+echo "🔍 Debugging Image Processing Flow"
+echo "=================================="
+echo ""
+
+echo "📋 Step 1: Check C01 - REST Gateway"
+echo "-----------------------------------"
+docker exec c01 tail -10 /app/logs/c01.log | grep -E "upload|POST /api" || echo "No recent uploads"
+echo ""
+
+echo "📋 Step 2: Check C02 - JMS Broker"
+echo "-----------------------------------"
+docker exec c02 bash -c "ps aux | grep tomee | grep -v grep" > /dev/null && echo "✓ TomEE running (with embedded ActiveMQ)" || echo "✗ TomEE NOT running"
+docker exec c02 netstat -tuln 2>/dev/null | grep ":61616 " > /dev/null && echo "✓ Port 61616 listening (ActiveMQ)" || echo "✗ Port 61616 NOT listening"
+docker exec c02 bash -c "grep -q 'ActiveMQ broker started' /app/logs/c02.log 2>/dev/null" && echo "✓ ActiveMQ started successfully" || echo "✗ ActiveMQ startup not confirmed"
+echo ""
+
+echo "📋 Step 3: Check C03 - Orchestrator MDB"
+echo "-----------------------------------"
+docker exec c03 tail -10 /app/logs/c03-external-broker.log | grep -E "Received|onMessage|Processing" || echo "No messages received"
+docker exec c03 bash -c "ps aux | grep java | grep tomee" > /dev/null && echo "✓ TomEE running" || echo "✗ TomEE NOT running"
+echo ""
+
+echo "📋 Step 4: Check C04/C05 - RMI Servers"
+echo "-----------------------------------"
+docker exec c04 netstat -tuln 2>/dev/null | grep ":1099 " > /dev/null && echo "✓ C04 RMI listening on 1099" || echo "✗ C04 RMI NOT listening"
+docker exec c05 netstat -tuln 2>/dev/null | grep ":1099 " > /dev/null && echo "✓ C05 RMI listening on 1099" || echo "✗ C05 RMI NOT listening"
+echo ""
+
+echo "📋 Step 5: Check C06 - Data Layer"
+echo "-----------------------------------"
+docker exec c06 curl -s http://localhost:3000/health > /dev/null 2>&1 && echo "✓ Node.js API responding" || echo "✗ Node.js API NOT responding"
+docker exec c06 netstat -tuln 2>/dev/null | grep ":3306 " > /dev/null && echo "✓ MySQL listening" || echo "✗ MySQL NOT listening"
+docker exec c06 netstat -tuln 2>/dev/null | grep ":27017 " > /dev/null && echo "✓ MongoDB listening" || echo "✗ MongoDB NOT listening"
+echo ""
+
+echo "🔗 Connectivity Tests"
+echo "-----------------------------------"
+docker exec c03 bash -c "timeout 2 bash -c 'echo > /dev/tcp/c02/61616' 2>/dev/null" && echo "✓ C03 → C02 (JMS)" || echo "✗ C03 → C02 (JMS) FAILED"
+docker exec c03 bash -c "timeout 2 bash -c 'echo > /dev/tcp/c04/1099' 2>/dev/null" && echo "✓ C03 → C04 (RMI)" || echo "✗ C03 → C04 (RMI) FAILED"
+docker exec c03 bash -c "timeout 2 bash -c 'echo > /dev/tcp/c05/1099' 2>/dev/null" && echo "✓ C03 → C05 (RMI)" || echo "✗ C03 → C05 (RMI) FAILED"
+docker exec c03 bash -c "curl -s http://c06:3000/health 2>&1" > /dev/null && echo "✓ C03 → C06 (HTTP)" || echo "✗ C03 → C06 (HTTP) FAILED"
+echo ""
+
+echo "✅ Debug complete! Now upload a new image and run this again."

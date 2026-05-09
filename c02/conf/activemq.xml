@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans
+    xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"/>
+
+    <broker xmlns="http://activemq.apache.org/schema/core" brokerName="ZoomableImageBroker" useJmx="true">
+
+        <destinationPolicy>
+            <policyMap>
+                <policyEntries>
+                    <!-- Topic policy -->
+                    <policyEntry topic=">" producerFlowControl="false" memoryLimit="64mb">
+                        <deadLetterStrategy>
+                            <individualDeadLetterStrategy topicPrefix="DLQ." />
+                        </deadLetterStrategy>
+                    </policyEntry>
+
+                    <!-- Queue policy -->
+                    <policyEntry queue=">" producerFlowControl="false" memoryLimit="64mb">
+                        <deadLetterStrategy>
+                            <individualDeadLetterStrategy queuePrefix="DLQ." />
+                        </deadLetterStrategy>
+                    </policyEntry>
+                </policyEntries>
+            </policyMap>
+        </destinationPolicy>
+
+        <managementContext>
+            <managementContext createConnector="false"/>
+        </managementContext>
+
+        <persistenceAdapter>
+            <kahaDB directory="/opt/tomee/data/kahadb"/>
+        </persistenceAdapter>
+
+        <transportConnectors>
+            <transportConnector name="openwire" uri="tcp://0.0.0.0:61616"/>
+        </transportConnectors>
+
+        <systemUsage>
+            <systemUsage>
+                <memoryUsage>
+                    <memoryUsage limit="512 mb"/>
+                </memoryUsage>
+                <storeUsage>
+                    <storeUsage limit="1 gb"/>
+                </storeUsage>
+                <tempUsage>
+                    <tempUsage limit="256 mb"/>
+                </tempUsage>
+            </systemUsage>
+        </systemUsage>
+    </broker>
+</beans>

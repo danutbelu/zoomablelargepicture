@@ -1,0 +1,3 @@
+/app/src/main/java/com/zoomable/processor/RMIServerMain.java
+/app/src/main/java/com/zoomable/processor/ImageProcessorRemote.java
+/app/src/main/java/com/zoomable/processor/ImageProcessorImpl.java
