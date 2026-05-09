@@ -1,0 +1,8 @@
+/app/src/main/java/com/zoomable/gateway/ImageUploadController.java
+/app/src/main/java/com/zoomable/gateway/JMSPublisher.java
+/app/src/main/java/com/zoomable/gateway/WebSocketHandler.java
+/app/src/main/java/com/zoomable/gateway/JobStatusResponse.java
+/app/src/main/java/com/zoomable/gateway/ErrorResponse.java
+/app/src/main/java/com/zoomable/gateway/UploadResponse.java
+/app/src/main/java/com/zoomable/gateway/JobInfo.java
+/app/src/main/java/com/zoomable/gateway/GatewayApplication.java

@@ -1,0 +1,14 @@
+com/zoomable/gateway/ImageUploadController$ErrorResponse.class
+com/zoomable/gateway/ImageUploadController$UploadResponse.class
+com/zoomable/gateway/JobInfo.class
+com/zoomable/gateway/GatewayApplication$ErrorResponse.class
+com/zoomable/gateway/ImageUploadController.class
+com/zoomable/gateway/JMSPublisher.class
+com/zoomable/gateway/JobStatusResponse.class
+com/zoomable/gateway/WebSocketHandler.class
+com/zoomable/gateway/ImageUploadController$JobInfo.class
+com/zoomable/gateway/ErrorResponse.class
+com/zoomable/gateway/ImageUploadController$JobStatusResponse.class
+com/zoomable/gateway/GatewayApplication.class
+com/zoomable/gateway/UploadResponse.class
+com/zoomable/gateway/ImageUploadController$JobsListResponse.class
